@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculatrice Simple</title>
+</head>
+<body>
+
+  <input type="number" id="nombre1" placeholder="Nombre 1">
+  <input type="number" id="nombre2" placeholder="Nombre 2">
+
+  <button onclick="calculer('+')">+</button>
+  <button onclick="calculer('-')">-</button>
+  <button onclick="calculer('*')">*</button>
+  <button onclick="calculer('/')">/</button>
+
+  <input type="text" id="resultat" placeholder="Résultat" >
+
+  <script>
+
+    function calculer(operation) {
+
+        const n1 = parseFloat(document.getElementById('nombre1').value);
+        const n2 = parseFloat(document.getElementById('nombre2').value);
+        let res;
+
+        switch (operation) {
+        case '+': res = n1 + n2; break;
+        case '-': res = n1 - n2; break;
+        case '*': res = n1 * n2; break;
+        case '/': res = n1 / n2; break;
+        }
+
+        document.getElementById('resultat').value = res;
+    }
+
+    
+    
+    
+  </script>
+</body>
+</html>

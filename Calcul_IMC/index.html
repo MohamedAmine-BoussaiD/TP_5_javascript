@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcul IMC</title>
+
+    <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: block;
+      margin: 10px ;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    </style>
+</head>
+<body>
+
+    <h1>Calcul IMC</h1>
+    <div>Poids (kgs) : <input type="text" id="poids" placeholder="poids"></div>
+    <div>Taille (m)  : <input type="text" id="taille" placeholder="taille"></div>
+    
+    
+
+    <button onclick="calculerIMC()">Calculer</button>
+
+    <p id="resultat"></p>
+
+
+    <script>
+        function calculerIMC(){
+
+            const poids = parseFloat(document.getElementById('poids').value);
+            const taille = parseFloat(document.getElementById('taille').value);
+            const res = document.getElementById('resultat');
+
+            const imc = poids / (taille * taille)
+
+            let comment;
+
+            if (imc < 18.5) {
+                comment = "Vous êtes en état d'insuffisance pondérale (maigreur).";
+            } else if (imc < 25) {
+                comment = "Vous avez une corpulence normale.";
+            } else if (imc < 30) {
+                comment = "Vous êtes en surpoids.";
+            } else if (imc < 35) {
+                comment = "Vous êtes en état d'obésité modérée.";
+            } else if (imc < 40) {
+                comment = "Vous êtes en état d'obésité sévère.";
+            } else {
+                comment = "Vous êtes en état d'obésité morbide ou massive.";
+            }
+
+            res.textContent = `Votre IMC est de ${imc}. ${comment}`;
+
+        }
+    </script>
+    
+</body>
+</html>
